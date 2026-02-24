@@ -3,66 +3,77 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MRF EXPRESS | Courier Service</title>
+<title>MRF EXPRESS Courier</title>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#f5f5f5}
-header{background:#d62828;color:white;padding:12px;text-align:center}
-.logo{width:90px}
-.hero{
-  background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
-  url('https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d');
-  background-size:cover;color:white;text-align:center;padding:80px 20px;
-}
-.btn{display:inline-block;margin-top:15px;padding:12px 25px;background:#d62828;color:white;text-decoration:none;border-radius:6px;}
-.section{padding:40px 20px;text-align:center}
-input, textarea{width:90%;max-width:400px;padding:10px;margin:8px;}
-.whatsapp{position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:12px 18px;border-radius:50px;text-decoration:none;font-weight:bold;}
-footer{background:#222;color:white;text-align:center;padding:15px;}
+body{font-family: Arial, sans-serif;margin:0;background:#f4f6f9;}
+header{background:#0b3d91;color:white;padding:15px;text-align:center;}
+.container{max-width:900px;margin:auto;padding:20px;}
+.box{background:white;padding:20px;margin-bottom:20px;border-radius:10px;box-shadow:0 0 10px rgba(0,0,0,0.1);}
+input,button{width:100%;padding:12px;margin-top:10px;border-radius:6px;border:1px solid #ccc;}
+button{background:#0b3d91;color:white;font-weight:bold;cursor:pointer;}
+button:hover{background:#092f6b;}
 </style>
 </head>
 <body>
 
 <header>
-  <img src="logo.png" class="logo" alt="MRF EXPRESS Logo">
-  <h2>MRF EXPRESS</h2>
-  <p>Fast & Safe Courier Service</p>
+<h1>MRF EXPRESS Courier Service</h1>
+<p>Fast & Secure Delivery</p>
 </header>
 
-<section class="hero">
-  <h1>We Deliver Your Parcel Safely</h1>
-  <p>All India Fast Delivery</p>
-  <a href="#pickup" class="btn">Book Pickup</a>
-</section>
+<div class="container">
 
-<section class="section">
-  <h2>Track Your Parcel</h2>
-  <input type="text" placeholder="Enter Tracking Number">
-  <br>
-  <button class="btn" onclick="alert('Tracking system connected soon')">Track Now</button>
-</section>
+<div class="box">
+<h2>Track Your Order</h2>
+<input type="text" id="trackId" placeholder="Enter Tracking ID">
+<button onclick="trackOrder()">Track</button>
+<p id="result"></p>
+</div>
 
-<section class="section" id="pickup">
-  <h2>Book Pickup</h2>
-  <input type="text" placeholder="Your Name"><br>
-  <input type="text" placeholder="Mobile Number"><br>
-  <textarea placeholder="Pickup Address"></textarea><br>
-  <button class="btn" onclick="alert('Pickup request sent!')">Submit</button>
-</section>
+<div class="box">
+<h2>Book Pickup</h2>
+<input type="text" id="name" placeholder="Sender Name">
+<input type="text" id="phone" placeholder="Phone Number">
+<input type="text" id="address" placeholder="Pickup Address">
+<input type="text" id="parcel" placeholder="Parcel Details">
+<button onclick="sendWhatsApp()">Submit Pickup Request</button>
+</div>
 
-<section class="section">
-  <h2>Contact Us</h2>
-  <p>📞 Phone: +91 7307619503</p>
-  <p>📧 Email: faizmansuri0981@gmail.com</p>
-  <p>📍 Address: 1009/10 Govindpuri Kalkaji New Delhi 110019</p>
-</section>
+</div>
 
-<a class="whatsapp" href="https://wa.me/917307619503">WhatsApp</a>
+<script>
+function trackOrder(){
+  var id=document.getElementById("trackId").value;
+  if(id==="MRF123456"){
+    document.getElementById("result").innerHTML="✅ Parcel In Transit";
+  }else{
+    document.getElementById("result").innerHTML="❌ Tracking ID not found";
+  }
+}
 
-<footer>
-  <p>© 2026 MRF EXPRESS | All Rights Reserved</p>
-</footer>
+function sendWhatsApp(){
+  var name=document.getElementById("name").value;
+  var phone=document.getElementById("phone").value;
+  var address=document.getElementById("address").value;
+  var parcel=document.getElementById("parcel").value;
+
+  if(!name || !phone || !address || !parcel){
+    alert("Please fill all fields");
+    return;
+  }
+
+  var message =
+  "📦 NEW PICKUP ORDER%0A" +
+  "Name: " + name + "%0A" +
+  "Phone: " + phone + "%0A" +
+  "Address: " + address + "%0A" +
+  "Parcel: " + parcel;
+
+  var url="https://wa.me/917307619503?text="+message;
+  window.open(url,"_blank");
+}
+</script>
 
 </body>
 </html>
